@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Validation : cas {{ cas }}</h1>
+
+{% if erreurs|length == 0 %}
+  <p style="color:green">✅ Objet valide !</p>
+{% else %}
+  <ul style="color:red">
+    {% for erreur in erreurs %}
+      <li><strong>{{ erreur.propertyPath }}</strong> : {{ erreur.message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+<p><a href="/validation/valide">Cas valide</a> | <a href="/validation/invalide">Cas invalide</a></p>
+{% endblock %}
